@@ -1,8 +1,233 @@
 .milestone-page {
+    --m-primary: var(--ui-primary, #771e18);
+    --m-border: var(--ui-border, #e8ecf1);
+    --m-muted: var(--ui-text-muted, #8590a2);
+    --m-text: var(--ui-text, #2e1a0a);
+    --m-surface: var(--ui-surface, #fff);
+    --m-ok: #166534;
+
+    font-family: var(--ui-font);
     padding: 2rem;
-    max-width: 800px;
+    max-width: 860px;
     margin: 0 auto;
 }
+
+/* --- Header Styling (same as milestone 0 / 1a) --- */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.stats {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+
+.stat {
+    flex: 0 1 auto;
+    min-width: 5.5rem;
+    text-align: center;
+    padding: .6rem .9rem;
+    background: var(--ui-surface, #fff);
+    border: 1px solid var(--ui-border, #e8ecf1);
+    border-radius: var(--ui-radius-lg, 10px);
+    box-shadow: var(--ui-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));
+}
+
+.stat small {
+    display: block;
+    font-size: .68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--ui-text-muted, #8590a2);
+}
+
+.stat b {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--ui-primary, #771e18);
+}
+
+.stat.danger b {
+    color: var(--ui-danger, #b82020);
+}
+
+.stat span {
+    display: block;
+    font-size: .65rem;
+    color: var(--ui-text-muted, #8590a2);
+}
+
 .milestone-page h1 {
-    color: var(--primary-color, #333);
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    font-weight: 600;
+    margin: 1.25rem 0 1rem;
+    color: var(--ui-text, #2e1a0a);
+}
+
+.milestone-page h1 em {
+    font-style: normal;
+    color: var(--ui-primary, #771e18);
+}
+
+.lead {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0 0 .75rem;
+    color: var(--ui-text, #2e1a0a);
+}
+
+.desc p {
+    margin: .4rem 0;
+    color: var(--ui-text-muted, #8590a2);
+    max-width: 60ch;
+    line-height: 1.6;
+}
+
+.milestone-page .workspace {
+    margin-top: 2.5rem;
+}
+
+/* --- Panel styling (matches .ui-panel) --- */
+.milestone-page .panel {
+    background: var(--m-surface);
+    border: 1px solid var(--m-border);
+    border-radius: var(--ui-radius-lg, 10px);
+    box-shadow: var(--ui-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+}
+
+.milestone-page .ph {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--m-border);
+    background: var(--ui-bg-subtle, #fcfcfc);
+}
+
+.milestone-page .ph h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--m-text);
+}
+
+.milestone-page .ph p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--m-muted);
+}
+
+.milestone-page .pb {
+    padding: 1.5rem;
+}
+
+/* --- Tag --- */
+.milestone-page .tag {
+    white-space: nowrap;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-radius: 100px;
+    background: var(--ui-primary-light, #fdf2f2);
+    color: var(--m-primary);
+    border: 1px solid var(--m-primary);
+}
+
+.milestone-page .tag.complete {
+    background: #eefdf5;
+    color: var(--m-ok);
+    border-color: #bbf7d0;
+}
+
+/* --- Checklist --- */
+.milestone-page .req {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--m-border);
+}
+
+.milestone-page .req:first-child {
+    padding-top: 0;
+}
+
+.milestone-page .req:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.milestone-page .req label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.milestone-page .req input[type="checkbox"] {
+    margin-top: 0.3rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--m-primary);
+}
+
+.milestone-page .req b {
+    display: block;
+    color: var(--m-text);
+}
+
+.milestone-page .req span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--m-muted);
+    margin-top: 0.15rem;
+}
+
+.milestone-page .req.done b {
+    text-decoration: line-through;
+    color: var(--m-muted);
+}
+
+/* --- Submit button --- */
+.submit_btn,
+.submit_btn:visited {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.8rem 1rem;
+    border-radius: var(--ui-radius-sm, 4px);
+    border: 1px solid var(--m-primary, #771e18);
+    background: var(--m-primary, #771e18);
+    color: #fff !important;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none !important;
+    display: inline-block;
+    text-align: center;
+    transition: opacity 0.2s ease;
+}
+
+.submit_btn:hover {
+    opacity: 0.9;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+    .milestone-page {
+        padding: 1rem;
+    }
 }
